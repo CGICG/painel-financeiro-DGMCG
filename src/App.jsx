@@ -9,6 +9,7 @@ import Shell from './components/layout/Shell';
 import { FiltrosFinanceiro, FiltrosProducao, RodapeFinanceiro, RodapeProducao } from './components/layout/Filtros';
 import TelaLogin from './telas/TelaLogin';
 import VisaoGeral from './telas/VisaoGeral';
+import Diretor from './telas/Diretor';
 import Unidades from './telas/Unidades';
 import Unidade from './telas/Unidade';
 import DespesasPorItem from './telas/DespesasPorItem';
@@ -28,7 +29,8 @@ import ModoApresentacao from './telas/apresentacao/ModoApresentacao';
 
 const MENUS = {
   financeiro: [
-    { id: '', href: '#/', nome: 'Visão geral', icone: 'inicio' },
+    { id: '', href: '#/', nome: 'Visão do diretor', icone: 'inicio' },
+    { id: 'visao-geral', href: '#/visao-geral', nome: 'Visão geral', icone: 'grade' },
     { id: 'unidades', href: '#/unidades', nome: 'Unidades', icone: 'unidades', tambem: ['unidade'] },
     { id: 'itens', href: '#/itens', nome: 'Despesas por item', icone: 'itens', tambem: ['item'] },
     { id: 'descontos', href: '#/descontos', nome: 'Descontos', icone: 'desconto' },
@@ -49,6 +51,7 @@ const MENUS = {
 function TelaFinanceiro({ rota }) {
   const [tela, param] = rota.partes;
   switch (tela) {
+    case 'visao-geral': return <VisaoGeral />;
     case 'unidades': return <Unidades query={rota.query} />;
     case 'unidade': return <Unidade aba={param} query={rota.query} />;
     case 'itens': return <DespesasPorItem />;
@@ -57,7 +60,7 @@ function TelaFinanceiro({ rota }) {
     case 'entregas': return <Entregas query={rota.query} />;
     case 'entrega': return <EntregaUnidade id={param} />;
     case 'projecao': return <Projecao query={rota.query} />;
-    default: return <VisaoGeral />;
+    default: return <Diretor />;
   }
 }
 
